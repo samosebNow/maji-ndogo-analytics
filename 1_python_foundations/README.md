@@ -71,7 +71,7 @@ It includes:
 - Flexible function arguments using `*args` and `**kwargs`
 - Trip logging
 
-![Alternating tractor traversal](images/tractor-traversal.png)
+![Alternating tractor traversal](images/alternating-tractor-traversal.png)
 
 ## Skills Demonstrated
 
