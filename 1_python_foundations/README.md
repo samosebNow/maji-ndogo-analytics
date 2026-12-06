@@ -12,6 +12,13 @@ Using a fictional agricultural setting in Maji Ndogo, this project progresses th
 
 The project demonstrates foundational Python programming. It is an educational implementation, not a deployed or production-ready farm-management system.
 
+## Tech Stack
+
+- **Programming Language:** Python
+- **Notebook Environment:** Marimo
+- **Code Editor:** Visual Studio Code (VS Code)
+- **Python Concepts:** Functions, loops, conditionals, comprehensions, and built-in data structures
+
 ## Project Workflow
 
 Farm and harvest information  
@@ -69,3 +76,24 @@ This repository contains the README and selected screenshots from the project. T
     ├── planting-simulation.png
     ├── harvest-registry.png
     └── tractor-traversal.png
+
+## Project Scope and Limitations
+
+This project demonstrates foundational Python programming concepts through a fictional farm-operations scenario. It focuses on building reusable functions for farm calculations, operational logic, data organization, and tractor traversal.
+
+### Scope
+
+- Performing basic agricultural harvest and financial calculations.
+- Organizing farm and harvest information using Python data structures.
+- Implementing operational rules for planting, fuel status, and crop management.
+- Generating tractor traversal coordinates using standard and boustrophedon patterns.
+- Practicing modular programming through reusable functions and flexible arguments.
+
+### Limitations
+
+- **Fictional scenario:** The project uses a simulated agricultural environment rather than live farm data.
+- **No hardware integration:** Tractor movement is represented through coordinate sequences; no physical tractor or agricultural equipment is controlled.
+- **No database integration:** Records are managed using Python's built-in data structures rather than a database.
+- **No external data pipelines:** The project does not implement automated data collection or integration with external systems.
+- **No deployment:** The project is an educational Python implementation, not a deployed farm-management application.
+- **Limited validation:** The examples demonstrate selected functions and outputs rather than a comprehensive automated testing framework.
