@@ -40,7 +40,7 @@ The first stage applies Python functions to sample wheat and potato field data. 
 
 These figures describe the sample fields only; they are not estimates for all farms in the fictional region.
 
-![Sample farm financial summary](images/farm-financial-summary.png)
+![Sample farm financial summary](images/Farm_financial_summary.png)
 
 ### 2. Building the Digital Twin
 
