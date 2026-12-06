@@ -53,9 +53,9 @@ The second stage adds operational logic, including:
 - Revenue calculations by crop
 - Harvest-record creation and updates
 
-![Planting simulation](images/planting-simulation.png)
+![Planting simulation](images/planting_simulation.png)
 
-![Harvest registry](images/harvest-registry.png)
+![Harvest registry](images/harvest_registry.png)
 
 ### 3. Tractor Traversal
 
