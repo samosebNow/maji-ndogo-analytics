@@ -102,4 +102,3 @@ Only add this figure after correcting and rerunning the log-loss evaluation:
 `figures/adr-002-svc-baseline-vs-tuned.png`
 
 ![Baseline and tuned SVC comparison](figures/adr-002-svc-baseline-vs-tuned.png)
-
