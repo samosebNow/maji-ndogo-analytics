@@ -1,57 +1,42 @@
-# Shamba Ndogo — Recommendation Engine: Delivery Brief
+# Shamba Ndogo: Variety Recommendation Engine — Programme Lead Brief
 
-**To:** Zuri Kamanzi, Programme Lead  
-**From:** Samwel Samwel  
-**Decision focus:** Recommendation architecture, evaluation evidence, and next validation steps
+## Executive summary
+The prototype combines two complementary approaches: content-based filtering uses variety attributes to identify similar varieties, while collaborative filtering uses patterns in farmer ratings to estimate likely preferences. This matters because a newly certified variety may have useful agronomic metadata before it has accumulated meaningful farmer ratings.
 
-## 1. The ask
+## Content-based recommendations
+The content pipeline combines variety traits, breeder, the first five trial agronomists, agronomic keywords, and farmer tags used at least five times across the tag dataset. It converts this text into a TF-IDF matrix and ranks varieties using cosine similarity. The resulting matrix contains **2,500 varieties and 391 terms**.
 
-Build two recommendation methods for Shamba Ndogo: one that can recommend a newly certified seed variety before farmers have rated it, and another that can estimate a farmer's likely rating once enough rating history exists. The programme needs both because the methods rely on different evidence and fail in different situations.
+![Cold-start content recommendations](figures/crop_variety_recommendations_with_limited_rating_data.png)
 
-## 2. The number and its baseline
+The illustrated variety, **Dawn Millet of Sokoto (1991)**, has only **2 recorded ratings** and is not represented in the selected collaborative-filtering matrix. The content-based pipeline can still return similar varieties from metadata. This demonstrates a metadata-based fallback for sparse or absent collaborative coverage; it does not establish that the recommendations improve farmer outcomes.
 
-The notebook reports a collaborative-filtering RMSE of **0.4448**, compared with **0.8633** for a global-mean baseline. On the reported evaluation, the collaborative model's prediction error is lower by about 48.5% relative to the baseline.
+## Collaborative filtering and evaluation
+The original notebook builds a **200 × 100** farmer–variety utility matrix using the most active farmers and most-rated varieties. The full-data version has **71.8% missing cells**, illustrating the sparsity challenge.
 
-RMSE measures the typical size of prediction errors, with larger errors penalized more heavily. The comparison is more informative than quoting 0.4448 alone: the collaborative model performed better than predicting the overall average rating. However, this is a preliminary notebook result, not yet a production-grade performance claim. The current evaluation predicts held-out ratings while retaining the full utility matrix, including those ratings, and the baseline is calculated on the first 10,000 rows of the ratings table rather than the same held-out pairs. That makes the comparison vulnerable to information leakage and a non-matched test sample. We should not present the 48.5% reduction as independently validated production performance until the evaluation is corrected.
+The original notebook's reported RMSE comparison should **not** be presented as a valid performance claim: the held-out ratings remained in the utility matrix used to calculate predictions, and the global-mean baseline was computed on a different set of rating rows. That comparison is not an apples-to-apples test.
 
-![Collaborative filtering RMSE and global-mean baseline](figures/recommender_rmse_baseline.png)
+A revised evaluation was run using a per-farmer holdout, a utility matrix built only from training ratings, and the same held-out pairs for both the neighbour model and the training-set global-mean baseline:
 
-## 3. How the two engines work
+![Leakage-free RMSE comparison](figures/recommendation_accuracy_vs_simple_average.png)
 
-**Content-based engine.** This engine recommends varieties based on what each variety is: its agronomic traits, breeder, trial agronomists, trait keywords, and sufficiently common farmer tags. The notebook combines these fields into a text record, converts the records into TF-IDF vectors, and uses cosine similarity to find varieties with similar metadata. The trait-overlap check provides an additional sanity check by measuring the Jaccard overlap between the query variety's traits and the recommended varieties' traits. Because the method uses catalog and registry information rather than farmer ratings, it can return recommendations as soon as a new variety has usable metadata.
+- Held-out rating pairs evaluated: **1,050**
+- Train-only user-neighbour RMSE: **0.833**
+- Train-only global-mean baseline RMSE: **0.872**
+- Selected train-only matrix sparsity: **77.1%**
 
-**Collaborative engine.** This engine recommends from what farmers have rated. The notebook selects the 200 most active farmers and the 100 most-rated varieties to build a 200-by-100 farmer–variety matrix; 71.78% of its cells are missing. It mean-centres each farmer's observed ratings, compares farmers using cosine similarity, and predicts an unseen rating from the ratings of similar farmers who have rated that variety. Its value is that it can learn preference patterns from actual farmer behaviour rather than relying only on declared variety attributes.
+On this split, the neighbour model is **better** than the global-mean baseline. Treat this as a prototype evaluation, not production validation. Coverage is limited to held-out pairs whose farmers and varieties are represented in the selected matrix.
 
-## 4. Where each engine breaks — and the handoff
+## Recommendations before deployment
+1. Preserve the train/test separation in every model-building step; never expose held-out ratings to similarity calculations or prediction.
+2. Evaluate the content-based and collaborative methods separately and then test a hybrid policy.
+3. Report coverage alongside RMSE, including the share of farmers and varieties for which a prediction is available.
+4. Test sensitivity to the top-200 farmer / top-100 variety cutoffs, neighbour count, and tag-frequency threshold.
+5. Validate recommendations with agronomists and farmer feedback before using them for seed-distribution or planting decisions.
 
-**Collaborative filtering fails at item cold start.** A newly certified variety can have complete agronomic metadata but no farmer ratings. With no rating history for that item, the collaborative engine has no evidence from which to estimate how the farmer community responds to it. The notebook's cold-start example demonstrates this: collaborative recommendations are unavailable for the unrated variety, while the content engine can still return similar varieties from metadata.
+## Limitations
+- Farmer ratings measure reported satisfaction, not necessarily measured yield or agronomic suitability.
+- The content model depends on the quality and completeness of variety metadata and farmer tags.
+- The collaborative model excludes many farmers and varieties through its top-N matrix design.
+- The revised evaluation is a single reproducible holdout, not temporal validation or a live pilot.
 
-**Content-based filtering has a different limitation.** It can only compare what has been recorded in the variety metadata and tags. It may overemphasize varieties that look similar on paper, repeat the same type of recommendation, or miss combinations of farmer preferences that are not represented in the metadata. Where farmer rating history is sufficiently available, collaborative filtering can capture preference patterns that the content description does not encode.
-
-**Proposed routing rule:** when a variety has no usable rating history, use content-based recommendations. As rating coverage grows, use collaborative predictions where there is sufficient overlap and stable evaluation evidence. Keep the content-based method as a fallback for new or sparsely rated varieties. Do not switch solely because a fixed number of ratings has been reached; define and test a minimum coverage rule using validation data before production rollout.
-
-![Cold-start comparison](figures/cold_start_comparison.png)
-
-## 5. What we would tell the Ministry's auditors
-
-The reported results depend on deliberate scope choices:
-
-- **Collaborative matrix scope:** the notebook keeps the 200 most active farmers and 100 most-rated varieties, rather than evaluating the full 2,200-by-2,500 catalogue-wide space. The resulting 0.4448 RMSE describes this restricted, high-activity subset; it should not be generalized to all farmers and all certified varieties.
-- **Content metadata construction:** breeder names and trial agronomist names are joined into single tokens; only the first five trial agronomists are retained; and tags appearing fewer than five times across the dataset are discarded. These choices reduce noise and control the vocabulary, but they also omit some potentially useful information.
-- **Evaluation design:** the current notebook's held-out-rating calculation uses the full utility matrix to make predictions, so the held-out values remain available to the prediction process. In addition, the global-mean baseline is calculated on the first 10,000 rating rows, not on exactly the same held-out observations. The headline comparison is therefore provisional and must be rerun using a leakage-free split and a baseline evaluated on the identical test pairs.
-
-These are not footnotes to hide. They define what the current result can and cannot support. The next release should report the corrected test-set RMSE, the baseline on the same test set, coverage (the share of farmer–variety pairs for which a personalized prediction can be made), and performance broken down by rating-history level.
-
-## 6. Next
-
-1. Rebuild evaluation so held-out ratings are removed before similarity and prediction calculations; compare both models on the same test pairs.
-2. Run sensitivity checks on key settings: number of neighbours (`top_k`), matrix size (farmer and variety cut-offs), and minimum tag frequency. Record RMSE, coverage, and recommendation overlap for each setting. No sensitivity results are included in the supplied notebook, so none are claimed here.
-3. Test routing thresholds for the handoff between content-based and collaborative recommendations using a time-aware or otherwise leakage-free validation design.
-4. Pilot with a limited group of users and monitor recommendation acceptance, repeat usage, and outcomes—not just offline prediction error.
-
-**Decision requested:** approve a corrected evaluation and sensitivity-analysis pass before using the current RMSE comparison as a public performance claim or deploying the engine at programme scale.
-
----
-
-*Technical note: RMSE, baseline, matrix dimensions, sparsity, and cold-start behaviour above are taken from the supplied notebook's expected outputs and implementation. The current code does not yet establish production readiness. Figure paths are export targets; rendered image assets were not included in the supplied files.*
 
