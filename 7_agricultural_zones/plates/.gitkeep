@@ -1,1 +1,10 @@
-
+7_agricultural_zones/
+├── README.md
+└── plates/
+    ├── .gitkeep
+    ├── README.md
+    ├── plate-01-field-map-tsne.png
+    ├── plate-02-zone-elbow.png
+    ├── plate-03-sample-dendrogram.png
+    ├── plate-04-anomaly-overlay.png
+    └── plate-05-zone-profile-heatmap.png
