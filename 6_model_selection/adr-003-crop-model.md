@@ -120,13 +120,14 @@ Reconsider the SVM if a fair, repeated comparison shows that Random Forest or th
 
 Export the classical-model cross-validation chart:
 
-`../figures/adr-003-classifier-cross-validation.png`
+`figures/adr-003-classifier-cross-validation.png`
 
-![Classifier cross-validation comparison](../figures/adr-003-classifier-cross-validation.png)
+![Classifier cross-validation comparison](figures/adr-003-classifier-cross-validation.png)
 
-Export the neural-network training and validation curves:
+The per-class recall chart makes the selected SVM's weak crop classes visible:
 
-`../figures/adr-003-neural-network-training-curves.png`
+`figures/adr-003-classification-report.png`
 
-![Neural network training curves](../figures/adr-003-neural-network-training-curves.png)
+![Selected SVM recall by crop class](figures/adr-003-classification-report.png)
 
+The neural-network training curves are intentionally not reconstructed from summary metrics. Export them directly from the notebook run if you want to include them.
