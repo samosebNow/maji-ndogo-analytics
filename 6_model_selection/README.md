@@ -26,16 +26,15 @@ Each ADR follows the same structure:
 Place exported, readable figures in `figures/` and reference them from the relevant ADR using relative paths, for example:
 
 ```markdown
-![Digit classifier confusion matrix](../figures/adr-001-digit-confusion-matrix.png)
+![Digit classifier confusion matrix](../figures/adr-001-digit-classification-metrics.png)
 ```
 
 Recommended figures to export from the notebooks:
 
-- `adr-001-digit-confusion-matrix.png` — confusion matrix for the digit classifier.
+- `adr-001-digit-classification-metrics.png` — per-digit precision, recall and F1-score chart for the digit classifier.
 - `adr-002-svc-baseline-vs-tuned.png` — a corrected comparison of baseline and tuned SVC metrics. Do not publish the current log-loss comparison as validated until the scoring issue described in ADR-002 is fixed and the evaluation is rerun.
 - `adr-003-classifier-cross-validation.png` — five-fold CV mean accuracy and standard deviation for the five classical classifiers.
-- `adr-003-neural-network-training-curves.png` — neural-network training and validation accuracy/loss curves.
-- `adr-003-classification-report.png` — optional readable visualisation of the selected SVM's per-class performance.
+- `adr-003-classification-report.png` — selected SVM's per-crop recall.
 
 Do not add raw datasets, database files, compressed source data, trained model binaries, or notebook files to this folder. Keep the repository focused on decision evidence and documentation.
 
@@ -46,4 +45,5 @@ The figures and metrics in these records are taken from the supplied course note
 ## Scope
 
 These records document educational case-study decisions. They do not establish that any model is production-ready, validated for real farms, or safe to make high-impact agricultural decisions without human review.
+
 
