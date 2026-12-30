@@ -55,3 +55,7 @@ def test_required_sections_present():
     missing = [heading for heading in required if heading not in content]
     assert not missing, f"Missing required README sections: {missing}"
 
+    ]
+    missing = [heading for heading in required if heading not in content]
+    assert not missing, f"Missing required README sections: {missing}"
+
