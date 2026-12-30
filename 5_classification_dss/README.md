@@ -1,6 +1,5 @@
 # Maji Ndogo Classification Decision Support System
 
-![portfolio-checks](https://github.com/<YOUR-GITHUB-USERNAME>/<YOUR-REPOSITORY>/actions/workflows/portfolio-checks.yml/badge.svg)
 
 > **Status: portfolio prototype — not approved for operational planting or pollution decisions.**
 >
