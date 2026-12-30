@@ -12,7 +12,7 @@ This table tracks the status of each analytical module. Completed work is marked
 | [OOP & Analysis](2_oop_and_analysis/) | 🔴 Planned | Engineering Report |
 | [Statistical Audit](3_statistical_audit/) | 🔴 Planned | Findings Report |
 | [Regression Modeling](4_regression_modeling/) | 🔴 Planned | Model Card & Dev Log |
-| [Classification DSS](5_classification_dss/) | 🔴 Planned | Operations Manual |
+| [Classification DSS](5_classification_dss/) | 🟢 ACTIVE. | Operations Manual |
 | [Model Selection](6_model_selection/) | 🟢 ACTIVE | Decision Records (ADRs) |
 | [Agricultural Zones](7_agricultural_zones/) | 🟢 ACTIVE | Agricultural Atlas |
 | [Maps & Recommenders](8_maps_and_recommenders/) | 🟢 ACTIVE | Stakeholder Briefs |
