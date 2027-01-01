@@ -11,7 +11,7 @@ This table tracks the status of each analytical module. Completed work is marked
 | [Python Foundations](1_python_foundations/) | 🟢 ACTIVE | Case Study |
 | [OOP & Analysis](2_oop_and_analysis/) | 🔴 Planned | Engineering Report |
 | [Statistical Audit](3_statistical_audit/) | 🔴 Planned | Findings Report |
-| [Regression Modeling](4_regression_modeling/) | 🔴 Planned | Model Card & Dev Log |
+| [Regression Modeling](4_regression_modeling/) | 🟢 ACTIVE | Model Card & Dev Log |
 | [Classification DSS](5_classification_dss/) | 🟢 ACTIVE. | Operations Manual |
 | [Model Selection](6_model_selection/) | 🟢 ACTIVE | Decision Records (ADRs) |
 | [Agricultural Zones](7_agricultural_zones/) | 🟢 ACTIVE | Agricultural Atlas |
